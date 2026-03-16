@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks":[
+        
+        {
+            "label": "Build with llvm-config(13)",      // 任务名称
+            "type": "shell",                        // 在终端执行
+            "command": "bash", 
+             "args": [
+                "-c",                               // bash -c 执行字符串命令
+                // 复合命令开始
+                "-c",
+        "g++ -std=c++17 -g ${workspaceFolder}/Analyzer.cpp ${workspaceFolder}/CallGraph.cpp ${workspaceFolder}/Config.cpp ${workspaceFolder}/MLTA.cpp $(/usr/bin/llvm-config-19 --cxxflags --ldflags --system-libs --libs core irreader support) -o ${workspaceFolder}/build/struct_analyzer"
+            ],
+            "group": "build",                       // 构建任务组（但不是默认）
+            "detail": "使用llvm-config自动配置（llvm-13）"  // 任务描述
+        },
+        {
+            "label": "Build with llvm-config(13)",      // 任务名称
+            "type": "shell",                        // 在终端执行
+            "command": "bash", 
+             "args": [
+                "-c",                               // bash -c 执行字符串命令
+                // 复合命令开始
+                "-c",
+        "g++ -std=c++17 -g -DDEBUG -DDEBUG_MLTA -DPRINT_SOURCE_LINE -DPRINT_ICALL_TARGET ${workspaceFolder}/Analyzer.cpp  ${workspaceFolder}/Common.cpp ${workspaceFolder}/CallGraph.cpp ${workspaceFolder}/Config.cpp ${workspaceFolder}/FieldSensitiveAlias.cpp ${workspaceFolder}/ReleaseWrapper.cpp ${workspaceFolder}/DereferenceAnalysis.cpp ${workspaceFolder}/Taint.cpp  $(/usr/local/bin/llvm-config-13 --cxxflags --ldflags --system-libs --libs core irreader support) -o ${workspaceFolder}/build/struct_analyzer"
+            ],
+            "group": "build",                       // 构建任务组（但不是默认）
+            "detail": "使用llvm-config自动配置（llvm-13）"  // 任务描述
+        }
+    ]   
+
+} 

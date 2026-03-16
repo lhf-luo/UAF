@@ -1,0 +1,41 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "GDB Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/struct_analyzer",
+            "args": ["${workspaceFolder}/build/test.ll"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "启用 pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "跳过系统库",
+                    "text": "-gdb-set skip-files .*libstdc\\+\\+.*",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "跳过LLVM库",
+                    "text": "-gdb-set skip-files .*libLLVM.*",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "跳过系统调用",
+                    "text": "-gdb-set skip-files .*libc.*",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": ""  // 留空，不需要构建任务
+        }
+    ]
+}
